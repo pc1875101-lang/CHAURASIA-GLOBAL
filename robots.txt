@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pc1875101-lang.github.io/CHAURASIA-GLOBAL/sitemap.xml
