@@ -45,5 +45,38 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section class="darksection" id="contact"><div class="wrap"><div class="heading"><div class="eyebrow">Contact Us</div><h2>Let’s start a conversation.</h2><p>Reach out for service enquiries, collaborations and general questions.</p></div><div class="grid"><div class="contact-item"><b>CALL US</b><a href="tel:+918427693215">+91 84276 93215</a></div><div class="contact-item"><b>EMAIL US</b><a href="mailto:pc1875101@gmail.com">pc1875101@gmail.com</a></div><div class="contact-item"><b>BUSINESS</b><span class="muted">CHAURASIA GLOBAL</span></div><div class="contact-item"><b>BRAND PROMISE</b><span class="muted">Think Beyond. Build Beyond.</span></div></div><p class="fineprint">CHAURASIA GLOBAL is an independent service platform, not a government website or government agency. Government registrations, licences, tax and compliance matters remain subject to official rules, eligibility and relevant authorised professionals. No approval or outcome is guaranteed.</p></div></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> CHAURASIA GLOBAL · All rights reserved. <span style="float:right">Think Beyond. Build Beyond.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(async function(){
+ try{
+  const response=await fetch('data/site.json',{cache:'no-store'});
+  if(!response.ok) return;
+  const data=await response.json();
+  const setText=(el,value)=>{if(el && typeof value==='string') el.textContent=value;};
+  const hero=document.querySelector('.hero');
+  if(hero&&data.hero){
+   setText(hero.querySelector('.eyebrow'),data.hero.eyebrow);
+   const h=hero.querySelector('h1');
+   if(h){h.replaceChildren();const a=document.createElement('span');h.append(document.createTextNode(data.hero.title+' '));a.textContent=data.hero.highlight;h.append(document.createElement('br'),a);}
+   setText(hero.querySelector('p'),data.hero.description);
+   const links=hero.querySelectorAll('.actions a');if(links[0])setText(links[0],data.hero.primaryLabel);if(links[1])setText(links[1],data.hero.secondaryLabel);
+  }
+  if(data.about){
+   const about=document.querySelector('#about');
+   if(about){setText(about.querySelector('.eyebrow'),data.about.eyebrow);setText(about.querySelector('.section-title'),data.about.title);const ps=about.querySelectorAll('.split>div:first-child p');setText(ps[0],data.about.paragraph1);setText(ps[1],data.about.paragraph2);const vp=about.querySelectorAll('.vision p');setText(vp[0],data.about.mission);setText(vp[1],data.about.vision);}
+  }
+  const makeCard=(item,kind)=>{
+   const el=document.createElement('article');el.className=kind==='project'?'card project':'card';
+   if(item.image){el.style.backgroundImage='linear-gradient(0deg,rgba(8,11,18,.9),rgba(8,11,18,.18)),url('+JSON.stringify(item.image)+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+   if(item.tag){const tag=document.createElement('div');tag.className=kind==='project'?'tag':'eyebrow';tag.textContent=item.tag;el.append(tag);}
+   const title=document.createElement('h3');title.textContent=item.title||'';el.append(title);
+   const desc=document.createElement('p');desc.textContent=item.description||'';el.append(desc);return el;
+  };
+  if(Array.isArray(data.projects)){const grid=document.querySelector('#projects .grid');if(grid){grid.replaceChildren(...data.projects.map(x=>makeCard(x,'project')));}}
+  if(Array.isArray(data.services)){const grid=document.querySelector('#services .grid');if(grid){grid.replaceChildren(...data.services.map(x=>makeCard(x,'service')));}}
+  if(Array.isArray(data.gallery)){const gallery=document.querySelector('#gallery .gallery');if(gallery){gallery.replaceChildren();data.gallery.forEach(item=>{const tile=document.createElement('div');tile.className='tile';if(item.image){tile.style.backgroundImage='linear-gradient(0deg,rgba(8,11,18,.82),rgba(8,11,18,.15)),url('+JSON.stringify(item.image)+')';tile.style.backgroundSize='cover';tile.style.backgroundPosition='center';}const title=document.createElement('b');title.textContent=item.title||'';const caption=document.createElement('small');caption.textContent=item.caption||'';tile.append(title,caption);gallery.append(tile);});}}
+  if(data.contact){const items=document.querySelectorAll('#contact .contact-item');if(items[0]){const a=items[0].querySelector('a');if(a){a.href='tel:'+String(data.contact.phone||'').replace(/[^+0-9]/g,'');a.textContent=data.contact.phone||'';}}if(items[1]){const a=items[1].querySelector('a');if(a){a.href='mailto:'+data.contact.email;a.textContent=data.contact.email||'';}}}
+ }catch(e){console.warn('Website content could not be loaded.',e);}
+})();
+</script>
 </body></html>
