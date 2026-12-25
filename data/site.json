@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "eyebrow": "Think Beyond. Build Beyond.",
+    "title": "BUSINESS, BUILT",
+    "highlight": "WITHOUT LIMITS.",
+    "description": "A modern multi-service platform bringing business assistance, digital solutions and mobility-related services together in one professional destination.",
+    "primaryLabel": "Explore Our Work",
+    "secondaryLabel": "Contact Us"
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "A vision for what comes next.",
+    "paragraph1": "CHAURASIA GLOBAL is an independent multi-service business initiative built around a simple idea: make it easier for people to discover useful services, connect with professionals and move their ideas forward.",
+    "paragraph2": "Our approach focuses on clear communication, responsible guidance and a customer-first experience. We aim to build a trusted network across business support, digital creativity and mobility services.",
+    "mission": "To connect people with practical solutions and create opportunities through innovation, collaboration and dependable service.",
+    "vision": "To grow into a recognised service platform with a strong network and a global outlook."
+  },
+  "projects": [
+    {
+      "tag": "PROJECT 01 · DIGITAL",
+      "title": "Digital Presence",
+      "description": "Websites, brand identity and online experiences for growing ideas.",
+      "image": ""
+    },
+    {
+      "tag": "PROJECT 02 · BUSINESS",
+      "title": "Business Support",
+      "description": "Service discovery and guidance for everyday business needs.",
+      "image": ""
+    },
+    {
+      "tag": "PROJECT 03 · MOBILITY",
+      "title": "Automobile Connect",
+      "description": "A planned hub for vehicle-related enquiries and service connections.",
+      "image": ""
+    },
+    {
+      "tag": "PROJECT 04 · NETWORK",
+      "title": "Partner Network",
+      "description": "Building connections with service providers and collaborators.",
+      "image": ""
+    }
+  ],
+  "gallery": [
+    {
+      "title": "CHAURASIA GLOBAL",
+      "caption": "Think Beyond. Build Beyond.",
+      "image": ""
+    },
+    {
+      "title": "Digital Solutions",
+      "caption": "Creative ideas · Technology",
+      "image": ""
+    },
+    {
+      "title": "Business Support",
+      "caption": "Guidance · Growth",
+      "image": ""
+    },
+    {
+      "title": "Automobile Hub",
+      "caption": "Mobility · Connections",
+      "image": ""
+    },
+    {
+      "title": "Partnerships",
+      "caption": "People · Possibilities",
+      "image": ""
+    }
+  ],
+  "services": [
+    {
+      "tag": "01 · Mobility",
+      "title": "Automobile Hub",
+      "description": "Vehicle buy/sell enquiries, inspection and maintenance connections, spare parts and documentation guidance."
+    },
+    {
+      "tag": "02 · Enterprise",
+      "title": "Business & GST",
+      "description": "Business setup guidance, GST-related assistance, Udyam/MSME and compliance-service connections."
+    },
+    {
+      "tag": "03 · Technology",
+      "title": "Digital Solutions",
+      "description": "Website development, app concepts, branding, graphic design and digital marketing."
+    },
+    {
+      "tag": "04 · Network",
+      "title": "Careers & Partners",
+      "description": "Job interest, internships, vendor onboarding and partnership proposals."
+    }
+  ],
+  "contact": {
+    "phone": "+91 84276 93215",
+    "email": "pc1875101@gmail.com"
+  }
+}
