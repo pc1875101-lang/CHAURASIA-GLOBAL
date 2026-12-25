@@ -1,0 +1,61 @@
+media:
+  input: uploads
+  output: /CHAURASIA-GLOBAL/uploads
+content:
+  - name: site_settings
+    label: Website Settings
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: hero
+        label: Homepage
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: title, label: Main heading, type: string }
+          - { name: highlight, label: Highlight heading, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: primaryLabel, label: Main button, type: string }
+          - { name: secondaryLabel, label: Second button, type: string }
+      - name: about
+        label: About Us
+        type: object
+        fields:
+          - { name: eyebrow, type: string }
+          - { name: title, type: string }
+          - { name: paragraph1, label: First paragraph, type: text }
+          - { name: paragraph2, label: Second paragraph, type: text }
+          - { name: mission, type: text }
+          - { name: vision, type: text }
+      - name: projects
+        label: Our Projects
+        type: object
+        list: true
+        fields:
+          - { name: tag, label: Project label, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+          - { name: image, type: image }
+      - name: gallery
+        label: Gallery
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: caption, type: string }
+          - { name: image, type: image }
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: tag, label: Service label, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+      - name: contact
+        label: Contact Details
+        type: object
+        fields:
+          - { name: phone, type: string }
+          - { name: email, type: string }
