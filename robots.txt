@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://pc1875101-lang.github.io/CHAURASIA-GLOBAL/sitemap.xml
